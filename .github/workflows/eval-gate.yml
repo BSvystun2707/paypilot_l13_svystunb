@@ -30,6 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
+      SET: l03
       GATE: daily
       PROFILE: clean
       DEFECTS: ""
@@ -47,7 +48,7 @@ jobs:
         run: docker compose run --rm eval --dry-run
 
       - name: Run eval gate (daily)
-        run: docker compose run --rm -e SET -e GATE -e PROFILE -e DEFECTS eval
+        run: docker compose run --rm -e SET=l03 -e GATE=daily -e PROFILE=clean eval
 
       - name: Upload eval report
         if: always()
